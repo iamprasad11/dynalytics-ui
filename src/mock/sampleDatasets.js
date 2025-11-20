@@ -1,392 +1,314 @@
-// // src/mock/sampleDatasets.js
-// export const DATASETS = [
-//   {
-//     id: "project_mgmt",
-//     label: "Project Management (Excel)",
-//     meta: {
-//       datasetName: "project_management.xlsx",
-//       sourceType: "Excel",
-//       health: "At Risk",
-//       healthColor: "amber",
-//       lastScan: "2025-03-29",
-//       records: "50 tasks",
-//     },
-//     overview: {
-//       title: "Sprint & task overview",
-//       story:
-//         "Sprint 7 is 40% slower than baseline due to blocked dependencies on 'API Completion'. 34% of critical effort is currently blocked across Sprints 2, 4 and 7.",
-//       bullets: [
-//         "Eve and Alice are over capacity relative to team average workload.",
-//         "Low-priority items still consume 20% of total effort this month.",
-//       ],
-//     },
-//     anomalies: [
-//       {
-//         severity: "red",
-//         title: "12 tasks blocked for > 7 days",
-//         detail:
-//           "Mostly in Sprints 2 & 4, depending on 'API Completion' and 'Requirement Approval'.",
-//       },
-//       {
-//         severity: "amber",
-//         title: "Critical work clustered on Eve & Alice",
-//         detail: "Rebalancing 3 tasks would reduce risk score by ~22%.",
-//       },
-//       {
-//         severity: "yellow",
-//         title: "Performance-related work delayed",
-//         detail: "Performance optimization tasks pushed to late sprints.",
-//       },
-//     ],
-//     metrics: [
-//       {
-//         label: "Avg Cycle Time",
-//         value: "10.1 d",
-//         subtext: "▼ 1.2 d vs last sprint",
-//       },
-//       {
-//         label: "Blocked Effort",
-//         value: "332 h",
-//         subtext: "▲ 5% vs last sprint",
-//       },
-//       {
-//         label: "Top Bottleneck",
-//         value: "Eve",
-//         subtext: "▲ 333 h across 15 tasks",
-//       },
-//     ],
-//     trends: [
-//       "sparkline: blocked tasks over time",
-//       "bar: effort by sprint",
-//     ],
-//     dataPeek: {
-//       columns: ["Activity", "Assignee", "Status", "Effort (h)"],
-//       rows: [
-//         ["Setup CI/CD", "Eve", "Blocked", 30],
-//         ["Performance Optimization", "Alice", "Completed", 24],
-//         ["Integration Testing", "Frank", "In Progress", 18],
-//       ],
-//     },
-//     whyQuestions: [
-//       "Why is Sprint 2 so blocked?",
-//       "Why is Eve overloaded?",
-//       "What happens if API Completion slips?",
-//     ],
-//     suggestedQuestion: "What should we fix first to recover the schedule?",
-//   },
-//   {
-//     id: "supply_chain",
-//     label: "Supply Chain (CSV)",
-//     meta: {
-//       datasetName: "shipments_q1_2025.csv",
-//       sourceType: "CSV",
-//       health: "At Risk",
-//       healthColor: "amber",
-//       lastScan: "2025-03-10",
-//       records: "12,480 shipments",
-//     },
-//     overview: {
-//       title: "Logistics & delay overview",
-//       story:
-//         "Average door-to-door lead time increased from 5.2 → 7.0 days in the last 4 weeks. 62% of delays are concentrated on shipments routed through Warehouse WH-07.",
-//       bullets: [
-//         "FastLine Logistics accounts for 41% of late deliveries.",
-//         "China → EU lanes via WH-07 show the highest delay and cost variability.",
-//       ],
-//     },
-//     anomalies: [
-//       {
-//         severity: "red",
-//         title: "324 shipments delayed > 10 days",
-//         detail: "Mostly China → EU lanes via WH-07 using FastLine Logistics.",
-//       },
-//       {
-//         severity: "amber",
-//         title: "12 SKUs with stockout risk",
-//         detail:
-//           "Reorder point violated for high-demand items in DC-Mumbai and DC-Berlin.",
-//       },
-//       {
-//         severity: "yellow",
-//         title: "Air freight cost spike",
-//         detail: "Average cost per kg up 28% vs last quarter.",
-//       },
-//     ],
-//     metrics: [
-//       {
-//         label: "Avg Lead Time",
-//         value: "7.0 d",
-//         subtext: "▲ +1.8 d vs baseline",
-//       },
-//       {
-//         label: "On-time Delivery",
-//         value: "82%",
-//         subtext: "▼ -6% vs last month",
-//       },
-//       {
-//         label: "High-Risk Shipments",
-//         value: "512",
-//         subtext: "▲ more than target",
-//       },
-//     ],
-//     trends: [
-//       "sparkline: lead time over last 12 weeks",
-//       "bar: delayed shipments by carrier/route",
-//     ],
-//     dataPeek: {
-//       columns: [
-//         "Origin",
-//         "Destination",
-//         "Status",
-//         "Carrier",
-//         "Lead Time (d)",
-//         "Cost (USD)",
-//       ],
-//       rows: [
-//         ["CN-SH", "DE-HAM", "Delayed", "FastLine", 14, 3200],
-//         ["IN-MAA", "US-LAX", "On-time", "OceanGlobal", 6, 1450],
-//         ["CN-SZ", "FR-LEH", "Delayed", "FastLine", 11, 2980],
-//       ],
-//     },
-//     whyQuestions: [
-//       "Why are delays clustering around Warehouse WH-07?",
-//       "Which routes drive most demurrage costs?",
-//       "What happens if we switch carrier for CN→EU lanes?",
-//     ],
-//     suggestedQuestion:
-//       "Which 3 routes should we fix first to recover service levels?",
-//   },
-//   {
-//     id: "employee_hr",
-//     label: "Employee / HR (Excel)",
-//     meta: {
-//       datasetName: "employee_org_2025.xlsx",
-//       sourceType: "Excel",
-//       health: "Mixed",
-//       healthColor: "yellow",
-//       lastScan: "2025-03-05",
-//       records: "342 employees",
-//     },
-//     overview: {
-//       title: "Org & engagement overview",
-//       story:
-//         "Engineering has the highest average performance but also the highest attrition risk. Employees with 6–18 months tenure show unusually low engagement in 3 squads.",
-//       bullets: [
-//         "Time-to-promotion is skewed: median 32 months with outliers > 60 months in Support.",
-//         "Two squads show persistently low engagement over 3 consecutive surveys.",
-//       ],
-//     },
-//     anomalies: [
-//       {
-//         severity: "red",
-//         title: "14 employees flagged with high attrition risk",
-//         detail: "9 in Backend Engineering, 3 in Support, 2 in Sales.",
-//       },
-//       {
-//         severity: "amber",
-//         title: "Squads with low engagement",
-//         detail:
-//           "Squads 'Phoenix' and 'Orion' below 60% engagement for 3 consecutive surveys.",
-//       },
-//       {
-//         severity: "yellow",
-//         title: "Promotion backlog",
-//         detail:
-//           "23 employees appear eligible by tenure & performance but not promoted in > 2 years.",
-//       },
-//     ],
-//     metrics: [
-//       {
-//         label: "Avg Engagement",
-//         value: "72 / 100",
-//         subtext: "▼ -4 vs last survey",
-//       },
-//       {
-//         label: "High Attrition Risk",
-//         value: "14",
-//         subtext: "▲ at-risk employees",
-//       },
-//       {
-//         label: "Median Tenure",
-//         value: "28 months",
-//         subtext: "",
-//       },
-//     ],
-//     trends: [
-//       "sparkline: engagement by quarter",
-//       "bar: attrition risk by department",
-//     ],
-//     dataPeek: {
-//       columns: ["Name", "Dept", "Role", "Perf", "Engagement", "Attrition Risk"],
-//       rows: [
-//         ["Alice", "Engineering", "Senior Backend Eng", 4.5, 61, "High"],
-//         ["Bob", "Support", "Support Engineer", 3.8, 58, "Medium"],
-//         ["Eve", "Sales", "AE", 4.2, 76, "Low"],
-//       ],
-//     },
-//     whyQuestions: [
-//       "Why is attrition risk so high in Backend Engineering?",
-//       "Are compensation gaps correlated with attrition risk?",
-//       "Which managers have the most high-risk reports?",
-//     ],
-//     suggestedQuestion:
-//       "Which employees are most at risk of leaving in the next 6 months and why?",
-//   },
-//   {
-//     id: "api_logs",
-//     label: "API Logs (JSON)",
-//     meta: {
-//       datasetName: "gateway_logs_2025_03.json",
-//       sourceType: "JSON",
-//       health: "Critical",
-//       healthColor: "red",
-//       lastScan: "2025-03-15T10:23Z",
-//       records: "185,420 log events",
-//     },
-//     overview: {
-//       title: "Error & latency overview",
-//       story:
-//         "Payment-related endpoints show error spikes correlated with latency > 800 ms. 73% of 'insufficient_funds' failures come from a small segment of high-frequency users.",
-//       bullets: [
-//         "Auth service has a mild increase in 401s from a single mobile client version.",
-//         "Downstream dependency 'payments-core' is responsible for 65% of elevated latency.",
-//       ],
-//     },
-//     anomalies: [
-//       {
-//         severity: "red",
-//         title: "Latency spikes on /payments/charge",
-//         detail: "P95 latency > 900 ms during 03:00–04:00 UTC across 4 days.",
-//       },
-//       {
-//         severity: "amber",
-//         title: "Burst of 'insufficient_funds' errors",
-//         detail: "Mostly from region 'IN' with a specific card BIN pattern.",
-//       },
-//       {
-//         severity: "yellow",
-//         title: "401 errors from legacy mobile client",
-//         detail: "Client v1.4.2 shows rising auth failures vs other versions.",
-//       },
-//     ],
-//     metrics: [
-//       {
-//         label: "P95 Latency (charge)",
-//         value: "910 ms",
-//         subtext: "▲ +210 ms vs baseline",
-//       },
-//       {
-//         label: "Error Rate (payments)",
-//         value: "3.4%",
-//         subtext: "▲ +2.1 pts",
-//       },
-//       {
-//         label: "Top Error",
-//         value: "insufficient_funds",
-//         subtext: "▲ 2,341 occurrences",
-//       },
-//     ],
-//     trends: [
-//       "sparkline: error rate over 24h",
-//       "bar: latency by service/endpoint",
-//     ],
-//     dataPeek: {
-//       columns: ["Timestamp", "Level", "Service", "Endpoint", "Status"],
-//       rows: [
-//         ["2025-03-15T03:12:01Z", "ERROR", "payments", "/charge", "500"],
-//         ["2025-03-15T03:12:03Z", "ERROR", "payments", "/charge", "502"],
-//         ["2025-03-15T03:12:08Z", "WARN", "auth", "/login", "401"],
-//       ],
-//     },
-//     whyQuestions: [
-//       "Why do latency spikes align with error bursts on /payments/charge?",
-//       "Are specific regions or card BINs driving the issues?",
-//       "Which downstream dependency contributes most to elevated latency?",
-//     ],
-//     suggestedQuestion:
-//       "Find logs where payments failed due to insufficient funds and summarize patterns.",
-//   },
-//   {
-//     id: "mongo_tickets",
-//     label: "Support Tickets (Mongo JSON)",
-//     meta: {
-//       datasetName: "support_tickets_dump.json",
-//       sourceType: "MongoDB JSON",
-//       health: "At Risk",
-//       healthColor: "amber",
-//       lastScan: "2025-03-18",
-//       records: "4,320 tickets",
-//     },
-//     overview: {
-//       title: "Support queue overview",
-//       story:
-//         "High-priority tickets referencing 'payment failed' and 'login issues' are piling up beyond SLA. A few customers generate a disproportionate volume of repeated tickets.",
-//       bullets: [
-//         "Resolution time for 'billing' category tickets increased by ~35%.",
-//         "Chat channel has better CSAT than email for similar issues.",
-//       ],
-//     },
-//     anomalies: [
-//       {
-//         severity: "red",
-//         title: "78 high-priority tickets breaching SLA",
-//         detail:
-//           "Mostly in 'billing' and 'login' categories, many linked to the same root incidents.",
-//       },
-//       {
-//         severity: "amber",
-//         title: "Customers with repeated tickets",
-//         detail: "Top 10 customers created 23% of all tickets this week.",
-//       },
-//       {
-//         severity: "yellow",
-//         title: "Low CSAT pockets",
-//         detail:
-//           "Certain time windows and regions show systematically lower CSAT.",
-//       },
-//     ],
-//     metrics: [
-//       {
-//         label: "Avg First Response",
-//         value: "2.4 h",
-//         subtext: "▲ +0.8 h vs target",
-//       },
-//       {
-//         label: "Tickets Breaching SLA",
-//         value: "78",
-//         subtext: "▲ high priority",
-//       },
-//       {
-//         label: "CSAT (last 7d)",
-//         value: "4.1 / 5",
-//         subtext: "▼ -0.3 vs prior week",
-//       },
-//     ],
-//     trends: [
-//       "sparkline: open tickets over time",
-//       "bar: tickets by category/channel",
-//     ],
-//     dataPeek: {
-//       columns: ["Ticket ID", "Customer", "Category", "Priority", "Status"],
-//       rows: [
-//         ["TCK-1042", "Acme Corp", "Billing", "High", "Open"],
-//         ["TCK-1043", "Globex", "Login", "High", "In Progress"],
-//         ["TCK-1044", "Initech", "Feature Request", "Low", "Closed"],
-//       ],
-//     },
-//     whyQuestions: [
-//       "Why are billing tickets breaching SLA?",
-//       "Which customers create repeated tickets about the same issue?",
-//       "Are certain channels or time windows correlated with low CSAT?",
-//     ],
-//     suggestedQuestion:
-//       "What are the biggest bottlenecks in the support process this week?",
-//   },
-// ];
-
 // src/mock/sampleDatasets.js
 
 export const DATASETS = [
+  
+  {
+  "id": "55e057cd_377c_4b0e_81fb_6c2bf79dc1e1_supplychainreport",
+  "label": "ds_55e057cd_377c_4b0e_81fb_6c2bf79dc1e1__supplychainreport (Dataset)",
+  "meta": {
+    "datasetName": "ds_55e057cd_377c_4b0e_81fb_6c2bf79dc1e1__supplychainreport",
+    "sourceType": "DuckDB",
+    "health": "Healthy",
+    "healthColor": "green",
+    "lastScan": "2025-11-19",
+    "records": "100 rows"
+  },
+  "overview": {
+    "title": "Automated dataset overview",
+    "story": "Dataset 55e057cd-377c-4b0e-81fb-6c2bf79dc1e1 contains 100 records. Deterministic metrics (counts/aggregations) were computed from DuckDB.",
+    "bullets": [
+      "Deterministic metrics validated from DuckDB.",
+      "Semantic hits loaded from vector DB for contextual rows.",
+      "Enable real LLM by setting OPENAI_API_KEY in environment."
+    ]
+  },
+  "anomalies": [],
+  "metrics": [
+    {
+      "label": "Avg Cycle Time",
+      "value": "n/a",
+      "subtext": ""
+    },
+    {
+      "label": "Blocked Effort",
+      "value": "0",
+      "subtext": ""
+    },
+    {
+      "label": "Top Bottleneck",
+      "value": "",
+      "subtext": ""
+    }
+  ],
+  "trends": [
+    {
+      "id": "effort_by_sprint",
+      "title": "Effort by sprint",
+      "kind": "bar",
+      "description": "Total story points (as effort) per sprint",
+      "xField": "sprint",
+      "yField": "effort",
+      "series": [
+        {
+          "label": "Effort (points)",
+          "points": []
+        }
+      ]
+    }
+  ],
+  "dataPeek": {
+    "columns": [
+      "_dataset_id",
+      "_row_index",
+      "id",
+      "product",
+      "supplier",
+      "location",
+      "leadtimedays",
+      "stock",
+      "reorderpoint",
+      "intransit",
+      "status"
+    ],
+    "rows": [
+      [
+        "55e057cd-377c-4b0e-81fb-6c2bf79dc1e1",
+        0,
+        1,
+        "Widget A",
+        "Beta Ltd",
+        "Mumbai",
+        11,
+        459,
+        178,
+        84,
+        "On Track"
+      ],
+      [
+        "55e057cd-377c-4b0e-81fb-6c2bf79dc1e1",
+        1,
+        2,
+        "Gadget Y",
+        "Delta Supply",
+        "Bangalore",
+        18,
+        263,
+        86,
+        134,
+        "Delayed"
+      ],
+      [
+        "55e057cd-377c-4b0e-81fb-6c2bf79dc1e1",
+        2,
+        3,
+        "Gadget Y",
+        "Beta Ltd",
+        "Bangalore",
+        8,
+        65,
+        162,
+        71,
+        "Critical"
+      ],
+      [
+        "55e057cd-377c-4b0e-81fb-6c2bf79dc1e1",
+        3,
+        4,
+        "Widget A",
+        "Alpha Corp",
+        "Chennai",
+        19,
+        347,
+        121,
+        107,
+        "On Track"
+      ],
+      [
+        "55e057cd-377c-4b0e-81fb-6c2bf79dc1e1",
+        4,
+        5,
+        "Gadget Y",
+        "Delta Supply",
+        "Hyderabad",
+        15,
+        493,
+        117,
+        120,
+        "Critical"
+      ]
+    ]
+  },
+  "whyQuestions": [
+    "Why is this dataset blocked?",
+    "Which assignees are overloaded?",
+    "Which sprints have the most critical work?"
+  ],
+  "suggestedQuestion": "What should we fix first to recover the schedule?"
+},
+  {
+  "id": "969eb652_de9a_4de7_b1e7_5c78df6bb2d8_sheet1",
+  "label": "ds_969eb652_de9a_4de7_b1e7_5c78df6bb2d8__sheet1 (Dataset)",
+  "meta": {
+    "datasetName": "ds_969eb652_de9a_4de7_b1e7_5c78df6bb2d8__sheet1",
+    "sourceType": "DuckDB",
+    "health": "Healthy",
+    "healthColor": "green",
+    "lastScan": "2025-11-19",
+    "records": "50 rows"
+  },
+  "overview": {
+    "title": "Automated dataset overview",
+    "story": "Dataset 969eb652-de9a-4de7-b1e7-5c78df6bb2d8 contains 50 records. Deterministic metrics (counts/aggregations) were computed from DuckDB.",
+    "bullets": [
+      "Deterministic metrics validated from DuckDB.",
+      "Semantic hits loaded from vector DB for contextual rows.",
+      "Enable real LLM by setting OPENAI_API_KEY in environment."
+    ]
+  },
+  "anomalies": [],
+  "metrics": [
+    {
+      "label": "Avg Cycle Time",
+      "value": "31.0 d",
+      "subtext": ""
+    },
+    {
+      "label": "Blocked Effort",
+      "value": "nan",
+      "subtext": ""
+    },
+    {
+      "label": "Top Bottleneck",
+      "value": "Alice",
+      "subtext": "77 points across 10 tasks"
+    }
+  ],
+  "trends": [
+    {
+      "id": "effort_by_sprint",
+      "title": "Effort by sprint",
+      "kind": "bar",
+      "description": "Total story points (as effort) per sprint",
+      "xField": "sprint",
+      "yField": "effort",
+      "series": [
+        {
+          "label": "Effort (points)",
+          "points": [
+            {
+              "x": "Sprint 1",
+              "y": 65
+            },
+            {
+              "x": "Sprint 2",
+              "y": 61
+            },
+            {
+              "x": "Sprint 3",
+              "y": 70
+            },
+            {
+              "x": "Sprint 4",
+              "y": 79
+            },
+            {
+              "x": "Sprint 5",
+              "y": 75
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dataPeek": {
+    "columns": [
+      "_dataset_id",
+      "_row_index",
+      "task_id",
+      "task_name",
+      "assignee",
+      "status",
+      "priority",
+      "start_date",
+      "end_date",
+      "story_points",
+      "sprint"
+    ],
+    "rows": [
+      [
+        "969eb652-de9a-4de7-b1e7-5c78df6bb2d8",
+        0,
+        "TASK-1001",
+        "Feature #1",
+        "Bob",
+        "In Progress",
+        "Medium",
+        "2025-01-02T00:00:00",
+        "2025-02-02T00:00:00",
+        2,
+        "Sprint 1"
+      ],
+      [
+        "969eb652-de9a-4de7-b1e7-5c78df6bb2d8",
+        1,
+        "TASK-1002",
+        "Feature #2",
+        "Charlie",
+        "Review",
+        "High",
+        "2025-01-03T00:00:00",
+        "2025-02-03T00:00:00",
+        3,
+        "Sprint 1"
+      ],
+      [
+        "969eb652-de9a-4de7-b1e7-5c78df6bb2d8",
+        2,
+        "TASK-1003",
+        "Feature #3",
+        "Dana",
+        "Done",
+        "Critical",
+        "2025-01-04T00:00:00",
+        "2025-02-04T00:00:00",
+        4,
+        "Sprint 1"
+      ],
+      [
+        "969eb652-de9a-4de7-b1e7-5c78df6bb2d8",
+        3,
+        "TASK-1004",
+        "Feature #4",
+        "Eva",
+        "To Do",
+        "Low",
+        "2025-01-05T00:00:00",
+        "2025-02-05T00:00:00",
+        5,
+        "Sprint 1"
+      ],
+      [
+        "969eb652-de9a-4de7-b1e7-5c78df6bb2d8",
+        4,
+        "TASK-1005",
+        "Feature #5",
+        "Alice",
+        "In Progress",
+        "Medium",
+        "2025-01-06T00:00:00",
+        "2025-02-06T00:00:00",
+        6,
+        "Sprint 1"
+      ]
+    ]
+  },
+  "whyQuestions": [
+    "Why is this dataset blocked?",
+    "Which assignees are overloaded?",
+    "Which sprints have the most critical work?"
+  ],
+  "suggestedQuestion": "What should we fix first to recover the schedule?"
+},
   {
     id: "project_mgmt",
     label: "Project Management (Excel)",
